@@ -34,8 +34,8 @@ Part 1
 
 #include <PID_v2.h>       //add new PID library
 
-double setpoint, measurement, output;
-double Kp = 2, Ki = 0, Kd = 0;
+double setpoint, measurement, output;   //setting up the variables needed to run the PID library
+double Kp = 2, Ki = 0, Kd = 0;          //assigning values to tune car
 
 PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT);
 //the right motor will be controlled by the motor A pins on the motor driver
@@ -71,9 +71,9 @@ float duration, distance;      //variables used to store the echo travel time an
 /********************************************************************************/
 void setup()
 {
-  setpoint = 15;
-  myPID.SetTunings(Kp, Ki, Kd);
-  myPID.SetMode(AUTOMATIC);
+  setpoint = 15;                    //set the wanted distance between car and wall
+  myPID.SetTunings(Kp, Ki, Kd);     //setting up the usage of the variables need to run the PID
+  myPID.SetMode(AUTOMATIC);         //setting up the usage of the variables need to run the PID
   pinMode(switchPin, INPUT_PULLUP);   //set this as a pullup to sense whether the switch is flipped
 
   //set the motor control pins as outputs
@@ -96,9 +96,9 @@ void setup()
   Serial.println("f = forward, b = backward, r = turn right, l = turn left, s = stop"); //show valid direction commands
   Serial.println("Example command: f 200"); //give an example command format
   Serial.println("speed options: for slow speed enter 85, for medium speed enter 170, for fast speed enter 255, for stop enter 0"); //explain available speed values
-  Serial.print(setpoint);
-  Serial.print(measurement);
-  Serial.print(output);
+  Serial.print(setpoint);        //display the numerical value for setpoint
+  Serial.print(measurement);     //display the numerical value the sensor got for measurement distance 
+  Serial.print(output);          //display the numerical value for output from the PID
   
 }
 
@@ -215,8 +215,9 @@ code 2
 
 #include <PID_v2.h>       //add new PID library
 
-double setpoint, measurement, output;
-double Kp = 27, Ki = 3, Kd = 0.7;
+double setpoint, measurement, output;       //setting up the variables needed to run the PID library
+double Kp = 27, Ki = 3, Kd = 0.7;           //assigning values to tune car
+
 
 PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, REVERSE);
 //the right motor will be controlled by the motor A pins on the motor driver
@@ -252,9 +253,9 @@ float duration, distance;      //variables used to store the echo travel time an
 /********************************************************************************/
 void setup()
 {
-  setpoint = 15;
-  myPID.SetTunings(Kp, Ki, Kd);
-  myPID.SetMode(AUTOMATIC);
+  setpoint = 15;         //set the wanted distance between car and wall
+  myPID.SetTunings(Kp, Ki, Kd);     //setting up the usage of the variables needed to run the PID
+  myPID.SetMode(AUTOMATIC);         //setting up the usage of the variables needed to run the PID
   pinMode(switchPin, INPUT_PULLUP);   //set this as a pullup to sense whether the switch is flipped
 
   //set the motor control pins as outputs
@@ -266,19 +267,9 @@ void setup()
   pinMode(BIN2, OUTPUT);              //set left motor control pin 2 as an output
   pinMode(PWMB, OUTPUT);              //set left motor speed control pin as an output
 
-  //Serial.begin(9600);           //begin serial communication with the computer
-
   pinMode(trigPin, OUTPUT);           //set the ultrasonic trigger pin as an output to send sound pulses
   pinMode(echoPin, INPUT);            //set the ultrasonic echo pin as an input to receive returning signal
   Serial.begin(9600);                 //start serial communication at 9600 baud for displaying data in the Serial Monitor
-
-  //prompt the user to enter a command
-  //Serial.println("Enter a direction followed by a speed.");  //display instructions to the user in the Serial Monitor
-  //Serial.println("f = forward, b = backward, r = turn right, l = turn left, s = stop"); //show valid direction commands
-  //Serial.println("Example command: f 200"); //give an example command format
-  //Serial.println("speed options: for slow speed enter 85, for medium speed enter 170, for fast speed enter 255, for stop enter 0"); //explain available speed values
-  
-
   
 }
 
@@ -293,10 +284,12 @@ void loop()
 
   duration = pulseIn(echoPin, HIGH);  //measure how long the echo pin stays HIGH (time for sound to travel to object and back)
   distance = (duration*.0343)/2;      //convert travel time into distance using the speed of sound (cm/µs) and divide by 2
-  measurement = distance;
-  myPID.Compute();
+  measurement = distance;            //making the measurement variable from the PID equal to the distance the sensor is measuring
+  myPID.Compute();                   //Read echo signal and compute distance
 
-  int TheSpeed = map(output, 0, 255, -255, 255);
+  int TheSpeed = map(output, 0, 255, -255, 255);    //Scale PID output to motor speed range
+
+//Serial debugging output
   Serial.print("setpoint: ");
   Serial.print(setpoint);
   Serial.print(", measurement: ");
@@ -306,21 +299,6 @@ void loop()
   Serial.print("TheSpeed ");         //print label text to the Serial Monitor
   Serial.println(TheSpeed);           //print the calculated distance value in centimeters
   delay(100);                         //wait 100 milliseconds before taking another measurement
-
- // if (distance > setpoint)                  //check if the detected object is farther than 10 cm away
-  //{                                   //if the object is far enough, allow the robot to move
-    //int TheSpeed = 200;
-
-    rightMotor(TheSpeed);                          //run the right motor forward at the selected speed
-    leftMotor(TheSpeed);                           //run the left motor forward at the selected speed
- // }
- // else // (distance < setpoint)                  //check if the detected object is farther than 10 cm away
- // {                                   //if the object is far enough, allow the robot to move
-    //int TheSpeed = -200;
-
- //   rightMotor(TheSpeed);                          //run the right motor forward at the selected speed
- //   leftMotor(TheSpeed);                           //run the left motor forward at the selected speed
-  //}
   
 }
 
