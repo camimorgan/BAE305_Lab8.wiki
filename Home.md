@@ -8,9 +8,15 @@ Submitted April 6, 2026
 
 # Introduction
 
+The objective of this laboratory was to implement a proportional–integral–derivative (PID) feedback controller on an Arduino-based robotic system. The system uses an ultrasonic sensor to measure distance and adjusts motor output to maintain a desired setpoint distance from an object. The work involved integrating the PID_v2 library into an existing robot control program, configuring control parameters (Kp, Ki, Kd), and mapping the controller output to motor speed. The system was tested and tuned to achieve stable distance regulation. The final system successfully maintained a target distance from a wall. Through iterative tuning, the proportional gain had the most significant effect on system responsiveness, while derivative gain improved stability and reduced oscillations. Integral gain had minimal impact in this setup and was kept low or zero.
+
 # Materials
 
-• 
+• Arduino RedBoard
+• Ultrasonic sensor (HC-SR04)
+• Motor driver
+• Two DC motors
+• Battery pack
 
 # Methods
 
@@ -25,6 +31,8 @@ Tests:
 Task:
 
 # Discussion
+
+The PID controller allowed the robot to dynamically adjust its position based on distance measurements. The proportional term provided the primary driving force, but alone caused oscillations when set too high. The derivative term was critical in stabilizing the system by dampening rapid changes in error. The integral term had limited usefulness because the system did not exhibit significant steady-state error. One challenge was tuning the gains. Too much proportional gain caused instability, while too little made the system unresponsive. Another challenge was sensor noise, which slightly affected measurement accuracy. The mapping of PID output to motor speed was essential for converting controller output into meaningful physical motion. Without proper scaling, the robot either moved too aggressively or not enough.
 
 # Conclusion
 
