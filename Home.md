@@ -2,7 +2,7 @@
 
 # Lab 8 – Take Control: The PID Feedback Controller
 
-By: Evie Hamilton and Cami Morgan
+By: Evie Hamilton, Cami Morgan, and Grace Benton
 
 Submitted April 6, 2026
 
