@@ -256,6 +256,8 @@ void loop()
   myPID.Compute();                   //Read echo signal and compute distance
 
   int TheSpeed = map(output, 0, 255, -255, 255);    //Scale PID output to motor speed range
+  rightMotor(TheSpeed);                          //run the right motor forward at the selected speed
+  leftMotor(TheSpeed);                           //run the left motor forward at the selected speed
 
 //Serial debugging output
   Serial.print("setpoint: ");
