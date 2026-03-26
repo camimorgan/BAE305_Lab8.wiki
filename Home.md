@@ -45,7 +45,7 @@ Part 1
 double setpoint, measurement, output;   //setting up the variables needed to run the PID library
 double Kp = 2, Ki = 0, Kd = 0;          //assigning values to tune car
 
-PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT);
+PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT);  //Making PID instance pointers for the variables
 //the right motor will be controlled by the motor A pins on the motor driver
 const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
 const int AIN2 = 12;            //control pin 2 on the motor driver for the right motor
@@ -227,7 +227,7 @@ double setpoint, measurement, output;       //setting up the variables needed to
 double Kp = 27, Ki = 3, Kd = 0.7;           //assigning values to tune car
 
 
-PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, REVERSE);
+PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, REVERSE); //Making PID instance pointers for the variables
 //the right motor will be controlled by the motor A pins on the motor driver
 const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
 const int AIN2 = 12;            //control pin 2 on the motor driver for the right motor
