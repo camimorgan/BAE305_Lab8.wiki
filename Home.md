@@ -172,47 +172,7 @@ void loop()
     leftMotor(0);                                   //stop the left motor if an object is too close
   }
 }
-/********************************************************************************/
-void rightMotor(int motorSpeed)                       //function for driving the right motor
-{
-  if (motorSpeed > 0)                                 //if the motor should drive forward (positive speed)
-  {
-    digitalWrite(AIN1, HIGH);                         //set pin 1 to high
-    digitalWrite(AIN2, LOW);                          //set pin 2 to low
-  }
-  else if (motorSpeed < 0)                            //if the motor should drive backward (negative speed)
-  {
-    digitalWrite(AIN1, LOW);                          //set pin 1 to low
-    digitalWrite(AIN2, HIGH);                         //set pin 2 to high
-  }
-  else                                                //if the motor should stop
-  {
-    digitalWrite(AIN1, LOW);                          //set pin 1 to low
-    digitalWrite(AIN2, LOW);                          //set pin 2 to low
-  }
-  analogWrite(PWMA, abs(motorSpeed));                 //apply PWM signal to control right motor speed based on absolute value
-}
 
-/********************************************************************************/
-void leftMotor(int motorSpeed)                        //function for driving the left motor
-{
-  if (motorSpeed > 0)                                 //if the motor should drive forward (positive speed)
-  {
-    digitalWrite(BIN1, HIGH);                         //set pin 1 to high
-    digitalWrite(BIN2, LOW);                          //set pin 2 to low
-  }
-  else if (motorSpeed < 0)                            //if the motor should drive backward (negative speed)
-  {
-    digitalWrite(BIN1, LOW);                          //set pin 1 to low
-    digitalWrite(BIN2, HIGH);                         //set pin 2 to high
-  }
-  else                                                //if the motor should stop
-  {
-    digitalWrite(BIN1, LOW);                          //set pin 1 to low
-    digitalWrite(BIN2, LOW);                          //set pin 2 to low
-  }
-  analogWrite(PWMB, abs(motorSpeed));                 //apply PWM signal to control left motor speed based on absolute value
-}
 
 ```
 
