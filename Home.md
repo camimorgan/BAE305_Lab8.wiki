@@ -13,14 +13,18 @@ The objective of this laboratory was to implement a proportional–integral–de
 # Materials
 
 • Arduino RedBoard
+
 • Ultrasonic sensor (HC-SR04)
+
 • Motor driver
+
 • Two DC motors
+
 • Battery pack
 
 # Methods
 
-Task:
+Task: 
 
 Assembly:
 
