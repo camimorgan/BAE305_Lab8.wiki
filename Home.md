@@ -24,11 +24,17 @@ The objective of this laboratory was to implement a proportional–integral–de
 
 # Methods
 
-Task: 
+Task: Using PID
 
-Assembly:
+Assembly: After opening Ardino IDE and downloading the PID_v2 library, we opened our robot code from the previous lab. We then modified this code to include our new PID library, we declared the setpoint, measurement, output, Kp, Ki, and Kd variables, we created the PID instance and initialized the PID as shown in the lab 8 manual, and within our loop function we had the PID run after finding the distance. We set our setpoint equal to 15, which will be the distance that the robot car is trying to get between it and the wall or whatever object is in front of it. We also added lines of code that would print our setpoint, measurement, and output values to see if it was running properly. All of this can be seen in Code 1.
 
-Tests:
+Tests: The only test we did for this part was just to verify our code and make sure it didn't have any errors and that it ran properly. 
+
+Task: Using PID to Maintain a Certain Distance
+
+Assembly: We continued to modify our code from the previous task. We kept the setpoint as 15, and since we already have a variable that measured distance, we set that equal to our "measurement" variable. We then used the map function to make our output value the speed of the motor that goes from 0 to 255 or -255 depending on which direction the robot is moving. We also ended up changing the line where we created the PID instance from DIRECT to REVERSE because our robot was moving in the opposite direction from what it was supposed to. After we finished this code as seen in Code 2, we made sure it
+
+Tests: First, we made sure the code worked by putting a clipboard in front of the robot and moved it closer and farther away to make sure the robot would go in the right direction to maintain its 15 setpoint. Then, we adjusted the kp, ki, and kd values to fine tune our robot's adjustments, making it get to its setpoint faster and more efficiently. Then we showed our instructor. 
 
 # Results
 
