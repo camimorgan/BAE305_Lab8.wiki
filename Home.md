@@ -46,6 +46,8 @@ The PID controller allowed the robot to dynamically adjust its position based on
 
 # Conclusion
 
+The main takeaways from this lab are that we learned how to use a PID controller with our Arduino and use it with our motor and distance sensor on our robot to keep our robot at a maintained distance from any object in front of it. We saw the differences that kp, ki, and kd had on how efficiently the robot would get to its setpoint distance away from an object.
+
 Part 1
 
 ```
