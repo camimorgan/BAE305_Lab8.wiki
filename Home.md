@@ -190,11 +190,11 @@ After troubleshooting until our code worked correctly, we then needed to tune ou
 
 ![IMG1](https://github.com/user-attachments/assets/1b460d89-6c17-4526-bebc-296cb9972a49)
 
-_Figure 1: Using a clipboard for the robot to adjust its distance from_
+_Figure 1: Using a clipboard as an object for the robot to adjust its distance in front of_
 
 ![IMG2](https://github.com/user-attachments/assets/51060e52-1291-4b08-8f1f-f936b9011d28)
 
-_Figure 2: Using a computer for the robot to adjust its distance from_
+_Figure 2: Using a computer as an object for the robot to adjust its distance in front of_
 
 _Code 2_
 
