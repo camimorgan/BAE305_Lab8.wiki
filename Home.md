@@ -188,6 +188,14 @@ This task was all about coding our robot to adjust itself to stop at a certain d
 
 After troubleshooting until our code worked correctly, we then needed to tune our Kp, Ki, and Kd values at the beginning of our code, since our robot wasn't adjusting its distance very well yet. We followed the guide given to us at the beginning of class that stated whether to increase or decrease each value depending on what was physically happening. We adjusted our values using a guess and check method to see which values produced the best and most efficient functions from our robot, which would be for the robot to self-adjust its distance from an object in front of it to be equal to our defined setpoint. We used a clipboard or a sideways laptop to act as our object, and we moved it forward and backward to allow the robot to sense that the distance was not the setpoint, and adjust its distance to be as close to the setpoint as possible. We had to change our code from DIRECT to REVERSE and vice versa a few times when our robot would go the wrong direction or when something else would go wrong and we didn't know why. The Kp, Ki, and Kd values we saw the best results with are included in Code 2 below. To keep our code concise, we removed the entire if statement "if (distance > 10)" from Code 1, as it was not necessary anymore.
 
+![IMG1](https://github.com/user-attachments/assets/1b460d89-6c17-4526-bebc-296cb9972a49)
+
+_Figure 1: Using a clipboard for the robot to adjust its distance from_
+
+![IMG2](https://github.com/user-attachments/assets/51060e52-1291-4b08-8f1f-f936b9011d28)
+
+_Figure 2: Using a computer for the robot to adjust its distance from_
+
 _Code 2_
 
 ```
