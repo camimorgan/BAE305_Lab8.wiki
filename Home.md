@@ -32,13 +32,15 @@ Tests: The only test we did for this part was just to verify our code and make s
 
 Task: Using PID to Maintain a Certain Distance
 
-Assembly: We continued to modify our code from the previous task. We kept the setpoint as 15, and since we already have a variable that measured distance, we set that equal to our "measurement" variable. We then used the map function to make our output value the speed of the motor that goes from 0 to 255 or -255 depending on which direction the robot is moving. We also ended up changing the line where we created the PID instance from DIRECT to REVERSE because our robot was moving in the opposite direction from what it was supposed to. After we finished this code as seen in Code 2, we made sure it
+Assembly: We continued to modify our code from the previous task. We kept the setpoint as 15, and since we already have a variable that measured distance, we set that equal to our "measurement" variable. We then used the map function to make our output value the speed of the motor that goes from 0 to 255 or -255 depending on which direction the robot is moving. We also ended up changing the line where we created the PID instance from DIRECT to REVERSE because our robot was moving in the opposite direction from what it was supposed to.
 
 Tests: First, we made sure the code worked by putting a clipboard in front of the robot and moved it closer and farther away to make sure the robot would go in the right direction to maintain its 15 setpoint. Then, we adjusted the kp, ki, and kd values to fine tune our robot's adjustments, making it get to its setpoint faster and more efficiently. Then we showed our instructor. 
 
 # Results
 
 Task: Using PID
+
+Editing our code from the previous lab, installed everything needed to use a PID and added code from the lab manual to make this task possible. For our setpoint, we were asked to pick a number from 10 to 20, so we decided to go with a setpoint of 15. We also chose an initial value for Kp to be 2, and 0 for both Ki and Kd, as seen in Code 1 below. After some troubleshooting, we were able to verify our code with the PID functions to carry out the tasks outlined in Part 2 of the lab manual.
 
 _Code 1_
 
@@ -182,6 +184,7 @@ void loop()
 
 Task: Using PID to Maintain a Certain Distance
 
+This task was all about coding our robot to adjust itself to stop at a certain distance in front of it, moving backward and forward at different speeds depending on how far it was from the measured object. We needed to use a map function to have our output speed go from -255 to 255 depending on how far away the object was from the robot. This allowed the robot to move faster when the object was far away, and slower when the distance was not as far away but still larger than our setpoint value. When we were troubleshooting the code, we ended up having to change the DIRECT parameter to REVERSE, which decreased the output when the measured distance was lower than the setpoint. After troubleshooting until our code worked, we needed to tune our Kp, Ki, and Kd values at the beginning of our code. We followed the outlined guide given to us at the beginning of class, and adjusted our values using a guess and check method to see which values produced the best and most efficient functions from our robot, which would be for the robot to self-adjust its distance from an object in front of it to be equal to our defined setpoint, which was 15. We used a clipboard or a sideways laptop to act as our object, and moved it forward and backward to allow the robot to sense that the distance was not the setpoint, and adjust its distance to be as close to the setpoint as possible. We had to change our code from DIRECT to REVERSE and vice versa a few times when our robot would go the wrong direction or when something else would go wrong and we didn't know why. The Kp, Ki, and Kd values we saw the best results with are included in Code 2 below.
 
 _Code 2_
 
