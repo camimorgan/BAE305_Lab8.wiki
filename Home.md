@@ -26,7 +26,7 @@ The objective of this laboratory was to implement a proportional–integral–de
 
 Task: Using PID
 
-Assembly: After opening Ardino IDE and downloading the PID_v2 library, we opened our robot code from the previous lab. We then modified this code to include our new PID library, we declared the setpoint, measurement, output, Kp, Ki, and Kd variables, we created the PID instance and initialized the PID as shown in the lab 8 manual, and within our loop function we had the PID run after finding the distance. We set our setpoint equal to 15, which will be the distance that the robot car is trying to get between it and the wall or whatever object is in front of it. We also added lines of code that would print our setpoint, measurement, and output values to see if it was running properly. All of this can be seen in Code 1.
+Assembly: After opening Arduino IDE and downloading the PID_v2 library, we opened our robot code from the previous lab. We then modified this code to include our new PID library, we declared the setpoint, measurement, output, Kp, Ki, and Kd variables, we created the PID instance and initialized the PID as shown in the lab 8 manual, and within our loop function we had the PID run after finding the distance. We set our setpoint equal to 15, which will be the distance that the robot car is trying to get between it and the wall or whatever object is in front of it. We also added lines of code that would print our setpoint, measurement, and output values to see if it was running properly. All of this can be seen in Code 1.
 
 Tests: The only test we did for this part was just to verify our code and make sure it didn't have any errors and that it ran properly. 
 
@@ -38,17 +38,9 @@ Tests: First, we made sure the code worked by putting a clipboard in front of th
 
 # Results
 
-Task:
+Task: Using PID
 
-# Discussion
-
-The PID controller allowed the robot to dynamically adjust its position based on distance measurements. The proportional term provided the primary driving force, but alone caused oscillations when set too high. The derivative term was critical in stabilizing the system by dampening rapid changes in error. The integral term had limited usefulness because the system did not exhibit significant steady-state error. One challenge was tuning the gains. Too much proportional gain caused instability, while too little made the system unresponsive. Another challenge was sensor noise, which slightly affected measurement accuracy. The mapping of PID output to motor speed was essential for converting controller output into meaningful physical motion. Without proper scaling, the robot either moved too aggressively or not enough.
-
-# Conclusion
-
-The main takeaways from this lab are that we learned how to use a PID controller with our Arduino and use it with our motor and distance sensor on our robot to keep our robot at a maintained distance from any object in front of it. We saw the differences that kp, ki, and kd had on how efficiently the robot would get to its setpoint distance away from an object.
-
-Part 1
+_Code 1_
 
 ```
 
@@ -188,8 +180,10 @@ void loop()
 
 ```
 
+Task: Using PID to Maintain a Certain Distance
 
-code 2
+
+_Code 2_
 
 ```
 
@@ -285,3 +279,11 @@ void loop()
 }
 
 ```
+
+# Discussion
+
+The PID controller allowed the robot to dynamically adjust its position based on distance measurements. The proportional term provided the primary driving force, but alone caused oscillations when set too high. The derivative term was critical in stabilizing the system by dampening rapid changes in error. The integral term had limited usefulness because the system did not exhibit significant steady-state error. One challenge was tuning the gains. Too much proportional gain caused instability, while too little made the system unresponsive. Another challenge was sensor noise, which slightly affected measurement accuracy. The mapping of PID output to motor speed was essential for converting controller output into meaningful physical motion. Without proper scaling, the robot either moved too aggressively or not enough.
+
+# Conclusion
+
+The main takeaways from this lab are that we learned how to use a PID controller with our Arduino and use it with our motor and distance sensor on our robot to keep our robot at a maintained distance from any object in front of it. We saw the differences that kp, ki, and kd had on how efficiently the robot would get to its setpoint distance away from an object.
